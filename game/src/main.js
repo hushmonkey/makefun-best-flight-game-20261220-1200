@@ -3,6 +3,7 @@ import { createWorld, resetWorld, step } from './world.js';
 import { bindInput, readInput } from './input.js';
 import { draw } from './render.js';
 import { drawInstruments, horizonHint } from './flight.js';
+import { sortieRating, briefingText } from './mission.js';
 import { stageShot } from './shots.js';
 
 const canvas = document.createElement('canvas');
