@@ -2,6 +2,7 @@ import { CANVAS_W, CANVAS_H } from './config.js';
 import { createWorld, resetWorld, step } from './world.js';
 import { bindInput, readInput } from './input.js';
 import { draw } from './render.js';
+import { drawInstruments, horizonHint } from './flight.js';
 import { stageShot } from './shots.js';
 
 const canvas = document.createElement('canvas');
@@ -21,6 +22,7 @@ if (shot) {
   // Screenshot mode: stage one deterministic frame and draw it once, then stop.
   const screen = stageShot(shot, world);
   draw(ctx, world, shot, 0);
+  drawInstruments(ctx, world);
 } else {
   let last = null;
   function frame(now) {
@@ -29,6 +31,7 @@ if (shot) {
     last = now;
     step(world, readInput(), dt);
     draw(ctx, world, null, 0);
+    drawInstruments(ctx, world);
     if (!world.over) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
