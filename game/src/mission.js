@@ -1,7 +1,7 @@
 // Mission system -- Sky Run.
-// Sortie objectives, scoring tiers and a post-flight rating. Composed fresh
-// for this entry; it only reads the world fields the main loop already tracks
-// (rings, score, altitude, fuel, damage) and never touches the network.
+// Sortie objectives, scoring tiers, debrief and a post-flight rating. Composed
+// fresh for this entry; it only reads the world fields the main loop already
+// tracks (rings, score, altitude, fuel, damage) and never touches the network.
 export const MISSIONS = [
   { id: 'first-contact', need: 1, name: 'First contact', desc: 'Fly through one target ring.' },
   { id: 'ace', need: 5, name: 'Ace', desc: 'Collect five rings in a single sortie.' },
@@ -49,6 +49,19 @@ export function sortieRating(w) {
     fuel: Math.round(w.fuel),
     damage: Math.round(w.damage),
   };
+}
+
+export function debrief(w) {
+  const r = sortieRating(w);
+  const lines = [];
+  lines.push(`Sortie debrief -- ${r.rank}`);
+  lines.push(`Rings collected: ${r.collected}`);
+  lines.push(`Peak altitude:   ${r.altitude} m`);
+  lines.push(`Score:           ${r.score}`);
+  lines.push(`Fuel remaining:  ${r.fuel}%`);
+  lines.push(`Damage taken:    ${r.damage}%`);
+  if (r.damage >= 100) lines.push('Verdict: airframe lost.');
+  return lines.join('\n');
 }
 
 export function briefingText() {
