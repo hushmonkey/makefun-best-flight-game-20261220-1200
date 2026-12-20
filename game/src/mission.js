@@ -1,7 +1,7 @@
 // Mission system -- Sky Run.
-// Sortie objectives, scoring tiers, debrief and a post-flight rating. Composed
-// fresh for this entry; it only reads the world fields the main loop already
-// tracks (rings, score, altitude, fuel, damage) and never touches the network.
+// Sortie objectives, scoring tiers, debrief and pilot tips. Composed fresh
+// for this entry; it only reads the world fields the main loop already tracks
+// (rings, score, altitude, fuel, damage) and never touches the network.
 export const MISSIONS = [
   { id: 'first-contact', need: 1, name: 'First contact', desc: 'Fly through one target ring.' },
   { id: 'ace', need: 5, name: 'Ace', desc: 'Collect five rings in a single sortie.' },
@@ -67,4 +67,14 @@ export function debrief(w) {
 export function briefingText() {
   const names = MISSIONS.map((m) => `- ${m.name}: ${m.desc}`).join('\n');
   return `Sortie briefing\nFly the aircraft through the target rings ahead.\nManage throttle, pitch and roll; watch altitude, fuel and damage.\nObjectives:\n${names}\n`;
+}
+
+export function pilotTips() {
+  return [
+    'Pull up gently -- climbing too steeply bleeds speed and can stall the aircraft.',
+    'Keep the target ring centered before you reach it; small corrections beat large ones.',
+    'Throttle back on descent so you do not overshoot the landing threshold.',
+    'Fuel drains faster at full throttle; cruise when you can afford it.',
+    'Any contact with the ground inflicts damage; aim for the runway, not the dirt.',
+  ];
 }
